@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MakerWorld to Orca Slicer Button
 // @namespace    https://github.com/dantdmdarealguy
-// @version      1.3
+// @version      1.4
 // @description  Seamlessly integrates Orca Slicer into MakerWorld.
 // @author       dantdmdarealguy
 // @license      MIT
