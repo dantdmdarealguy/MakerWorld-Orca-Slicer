@@ -23,7 +23,7 @@
     const originalOpen = window.open;
     window.open = function(url, ...args) {
         if (interceptOrca && typeof url === 'string' && url.includes('bambustudio')) {
-            url = url.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://');
+            url = url.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://open?file=');
             interceptOrca = false;
         }
         return originalOpen.apply(this, [url, ...args]);
@@ -34,7 +34,7 @@
         if (interceptOrca && this.tagName.toLowerCase() === 'a') {
             let href = this.getAttribute('href') || this.href;
             if (href && href.includes('bambustudio')) {
-                let newHref = href.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://');
+                let newHref = href.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://open?file=');
                 this.setAttribute('href', newHref);
                 this.href = newHref;
                 interceptOrca = false;
@@ -54,7 +54,7 @@
             
             el.setAttribute = function(name, value) {
                 if (interceptOrca && name === prop && typeof value === 'string' && value.includes('bambustudio')) {
-                    value = value.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://');
+                    value = value.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://open?file=');
                     interceptOrca = false;
                 }
                 return originalSetAttribute.apply(this, [name, value]);
@@ -68,7 +68,7 @@
                     configurable: true,
                     set: function(value) {
                         if (interceptOrca && typeof value === 'string' && value.includes('bambustudio')) {
-                            value = value.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://');
+                            value = value.replace(/bambustudio(open)?:\/\//g, 'orcaslicer$1://open?file=');
                             interceptOrca = false;
                         }
                         originalDescriptor.set.call(this, value);
